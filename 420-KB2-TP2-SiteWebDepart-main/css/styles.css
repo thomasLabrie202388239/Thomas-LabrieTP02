@@ -1,0 +1,245 @@
+ /* Remettre à zéro les marges de tous éléments pour contrecarrer les valeurs par défaut prédéfinies du fureteur */
+ * {
+     margin: 0px;
+     padding: 0px;
+     box-sizing: border-box;
+ }
+
+ /* Classe pour la mise en page utilisant les "flexbox" */
+ .page {
+     /* disposition verticale des sections header, main et footer */
+     display: flex;
+     flex-direction: column;
+     height: 100vh;
+     /* 100% de la hauteur du viewport pour assurer la réactivité verticale */
+     gap: var(--gap);
+     padding: var(--gap);
+     max-width: 1000px; 
+     min-width: 500px;  
+     margin: 0 auto;
+
+     .favicon {
+         height: 32px;
+         width: 32px;
+     }
+
+     .header,
+     .footer {
+         font-size: 1.5em;
+         font-weight: bolder;
+         display: flex;
+         gap: 8px;
+         align-items: center;
+         color: white;
+
+         .menu {
+             /* disposition horizontale des items de menu */
+             display: flex;
+             gap: 12px;
+             flex-wrap: wrap;
+             justify-content: left;
+         }
+
+         .menuItem {
+             flex-grow: 1;
+             /* taille adaptative */
+             font-size: 0.60em;
+             font-weight: bold;
+             text-decoration: none;
+             color: dodgerblue;
+             border: none
+         }
+         .menuItem:hover {
+            color:rgb(88, 213, 255);
+         }
+
+         .selectedMenuItem {
+             color: rgb(195, 255, 0);
+         }
+     }
+
+     .main {
+         flex: 1;
+         /* permettre de le formatage flex du parent */
+         min-height: 10vh;
+         /* hauteur minimum relative à la hauteur du viewport*/
+
+         /* contrecarrer les styles de la classe page */
+         border: none;
+         padding: 0px;
+         background: white;
+         
+
+         /* Alignement horizontal des éléments enfants */
+         display: flex;
+         flex-direction: row;
+         gap: var(--gap);
+
+         .scrollSection {
+             overflow-y: auto;
+         }
+
+         .content {
+             flex-grow: 1;
+
+             .bigImage {
+                 background-position: center;
+                 background-repeat: no-repeat;
+                 background-size: cover;
+                 height: 100px;
+             }
+             @media screen and (min-width: 800px) {
+                 .bigImage {
+                     height: 300px;
+                 }
+             }
+         }
+
+         .justifiedText {
+             text-align: center;
+             font-size: 1.2em;
+             margin-top: var(--gap);
+             font-family: 'Oswald', sans-serif;
+         }
+
+         .ellipsis {
+             white-space: nowrap;
+             overflow: hidden;
+             text-overflow: ellipsis;
+         }
+
+
+         .left_Aside {
+             flex: 1;
+             min-width: 100px;
+             max-width: 120px;
+         }
+
+         .right_Aside {
+             flex: 1;
+             min-width: 70px;
+             max-width: 120px;
+         }
+
+     }
+
+     .main>* {
+         background: white;
+         padding: var(--gap);
+         border: 3px solid lightgray;
+     }
+ }
+
+ .page>* {
+     /* cibler tout les enfants enfant de l'éléments de classe page */
+     background: rgb(43, 25, 78);
+     padding: var(--gap);
+     border:3px solid lightgray;
+ }
+
+
+ /* disposer une liste d'icone font-awsome vertivalement */
+ .iconList {
+     display: flex;
+     flex-direction: column;
+     text-align: center;
+     gap: var(--gap);
+ }
+
+ /* style pour formater les icones de classe font-awsome */
+ .fa-icon {
+     flex: 1;
+     font-size: 2em;
+     color: dodgerblue;
+     cursor: pointer;
+ }
+
+ /* Changer la couleur de l'élément survolé de classe fa-icon */
+ .fa-icon:hover {
+     color: rgb(167, 76, 34);
+ }
+
+ @media (min-width:500px) {
+     /*** classes pour l'apparence de la barre de défilement ***/
+     ::-webkit-scrollbar {
+         border-radius: var(--border-radius);
+         width: var(--scroolbar-with);
+     }
+
+     ::-webkit-scrollbar-track {
+         box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+         border-radius: var(--border-radius);
+     }
+
+     ::-webkit-scrollbar-thumb {
+         border-radius: var(--border-radius);
+         box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
+     }
+
+     .momo-trust-display-regular {
+         font-family: "Momo Trust Display", sans-serif;
+         font-weight: 400;
+         font-style: normal;
+         font-size: 1.8em;
+     }
+ }
+
+ 
+
+ ul {
+    margin-left: 30px;
+    font-size: 1.2em;
+    font-family: 'Oswald', sans-serif;
+ }
+ 
+ .titleText{
+     text-align: center;
+     font-size: 2em;
+     font-weight: bold;
+     margin-bottom: 20px;
+     margin-top: 15px;
+     font-family: 'Oswald', sans-serif;
+ }
+
+ .subtitleText{
+     text-align: center;
+     font-size: 1.5em;
+     font-weight: bold;
+     margin-top: 15px;
+     margin-bottom: 15px;
+     text-decoration: underline;
+     font-family: 'Oswald', sans-serif;
+ }
+
+ .videoContainer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: var(--gap);
+ }
+
+ .profile {
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;   
+    gap: 10px;  
+    margin-top: 30px;                 
+}
+@media screen and (min-width: 600px) {
+    .profile {
+        flex-direction: row; 
+        align-items: center;   
+        gap: 20px;  
+        margin-top: 30px;  
+    }
+}
+
+.avatar {
+    width: 200px;
+    height: 200px;
+    border: 5px solid yellow;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 105px;
+}
